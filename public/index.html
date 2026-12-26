@@ -74,6 +74,18 @@
         line-height: 1.6;
         color: var(--muted);
       }
+
+      .hero-media {
+        display: block;
+        margin: 24px auto 0;
+        width: auto;
+        max-width: 100%;
+        max-height: 460px;
+        height: auto;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: #faf9f4;
+      }
     </style>
   </head>
   <body>
@@ -81,6 +93,13 @@
       <div class="badge">Cloudflare Workers</div>
       <h1>Hello, World!</h1>
       <p>Простая статическая страница, опубликованная через GitHub и Cloudflare Workers Builds.</p>
+      <img
+        class="hero-media"
+        src="./hero.png"
+        alt="Персонаж-кролик в плаще с мечом"
+        width="360"
+        height="640"
+      />
     </main>
   </body>
 </html>
