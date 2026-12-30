@@ -4,7 +4,7 @@
 
 ## Структура
 - `public/index.html`, `public/hero.png` — статическая страница на `/`
-- `src/index.js` — минимальный Worker, отдающий курс ETH/USD из Coinbase API на `/eth` (без секретов, Telegram и cron)
+- `src/index.js` — минимальный Worker, отдающий курс ETH/USD из Coinbase API на `/eth` (HTML в браузере, JSON через `/eth?format=json` или заголовок `Accept: application/json`)
 - `wrangler.jsonc` — конфигурация Cloudflare Workers (static assets + `main` + observability/traces)
 
 ## Деплой через Cloudflare Workers Builds

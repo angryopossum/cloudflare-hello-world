@@ -9,7 +9,15 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-async function handleEthPrice() {
+function wantsJson(request, url) {
+  if (url.searchParams.get("format") === "json") {
+    return true;
+  }
+  const accept = request.headers.get("Accept") ?? "";
+  return accept.includes("application/json") && !accept.includes("text/html");
+}
+
+async function handleEthPrice(request, url) {
   try {
     const response = await fetch(ETH_SPOT_URL, {
       headers: {
@@ -48,10 +56,7 @@ async function handleEthPrice() {
       );
     }
 
-    const formattedPrice = Number(amount).toLocaleString("en-US", {
-      style: "currency",
-      currency: "USD",
-    });
+    const numericAmount = Number(amount);
     const updatedAt = new Date().toISOString();
 
     console.log(
@@ -61,6 +66,30 @@ async function handleEthPrice() {
         amount: String(amount),
       })
     );
+
+    if (wantsJson(request, url)) {
+      return Response.json(
+        {
+          pair: `${base}-${currency}`,
+          base,
+          currency,
+          amount: numericAmount,
+          amount_raw: String(amount),
+          source: "coinbase",
+          updated_at: updatedAt,
+        },
+        {
+          headers: {
+            "Cache-Control": "no-store",
+          },
+        }
+      );
+    }
+
+    const formattedPrice = numericAmount.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+    });
 
     const html = `<!doctype html>
 <html lang="ru">
@@ -107,7 +136,7 @@ async function handleEthPrice() {
       <div class="label">${escapeHtml(base)} / ${escapeHtml(currency)} (Coinbase)</div>
       <div class="price">${escapeHtml(formattedPrice)}</div>
       <div class="meta">
-        Обновлено: ${escapeHtml(updatedAt)} · <a href="/">На главную</a>
+        Обновлено: ${escapeHtml(updatedAt)} · <a href="/eth?format=json">JSON</a> · <a href="/">На главную</a>
       </div>
     </main>
   </body>
@@ -138,7 +167,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/eth" || url.pathname === "/eth/") {
-      return handleEthPrice();
+      return handleEthPrice(request, url);
     }
 
     return env.ASSETS.fetch(request);
