@@ -3,8 +3,9 @@
 Простая статическая страница **Hello, World!** для публикации на **Cloudflare Workers**.
 
 ## Структура
-- `public/index.html` — статическая HTML-страница
-- `wrangler.jsonc` — конфигурация Cloudflare Workers (static assets + observability/traces)
+- `public/index.html`, `public/hero.png` — статическая страница на `/`
+- `src/index.js` — минимальный Worker, отдающий курс ETH/USD из Coinbase API на `/eth` (без секретов, Telegram и cron)
+- `wrangler.jsonc` — конфигурация Cloudflare Workers (static assets + `main` + observability/traces)
 
 ## Деплой через Cloudflare Workers Builds
 1. В Cloudflare Dashboard откройте **Workers & Pages → Create application → GitHub**.
